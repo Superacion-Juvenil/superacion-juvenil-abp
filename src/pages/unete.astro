@@ -2,175 +2,72 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base
-  titulo="Únete | SupJuvABP"
+  titulo="Súmate | Superación Juvenil ABP"
   descripcion="Nuestra misión: Crear ambientes en donde los jóvenes aprendan, vivan y transmitan una cultura de valores humanos y formarlos a través de programas preventivos que los impulsen a transformar su entorno y la sociedad."
-  canonica="https://superacionjuvenil.org/"
-  headerFijo={true}
-  animacionesCss={true}
+  canonica="https://superacionjuvenil.org/unete.html"
+  activo="sumate"
 >
   <Fragment slot="head">
     <script is:inline src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
   </Fragment>
-  <!-- Contenido extraído con: sed -n '86,149p' .baseline/unete.html -->
-  <!-- (86..242 menos el footer, que ya se renderiza vía <Footer /> en Base.astro) -->
-
-
-    <div class="unete-header">
-        <h1 data-aos="fade-right" data-aos-delay="150">ÚNETE</h1>
-    </div>
-    <div class="tu-ayuda">
-        <div class="ayuda-title" data-aos="fade-right">
-            <h1>Con tu ayuda podemos llegar a impactar a más jóvenes</h1>
-            <h2>¿Cómo puedo ayudar? donando de estas maneras</h2>
-        </div>
-        <div class="ayuda-info" data-aos="fade-up">
-            <div class="ayuda-tarjeta">
-                <h3>Donativo por transferencia bancaria</h3>
-                <p>
-                    Cuenta de depósito
-                    <br>Banco: Banorte
-                    <br>Cuenta: <span id="cuentaNumbers">0568282243 </span> <button class="copyBtn" data-tipo="cuenta"><div id="copy-cloud-cuenta">¡Copiado!</div></button>
-                    <br>Titular: Superación Juvenil A.B.P. 
-                    <br>Clabe: <span id="clabeNumbers">072580005682822434 </span><button class="copyBtn" data-tipo="clabe"><div id="copy-cloud-clabe">¡Copiado!</div></button>
-                    <br>Sucursal: 0161 Morones Prieto
-                </p>
-                <span>
-                    IMPORTANTE
-                    En caso de que el pago sea a través de transferencia, favor de anotar como concepto solamente "DONATIVO nombre", de lo contrario, no podemos generar el Recibo de Donativo. ¡Muchas gracias!
-                </span>
-            </div>
-            <div class="ayuda-line"></div>
-            <div class="ayuda-paypal">
-                <h3>Paypal</h3>
-                <h4 style="margin-top: -1rem; text-align: center; margin-bottom: 1rem;">Se requiere cuenta de Paypal</h4>
-                <!-- <a href="https://www.paypal.com/donate/?hosted_button_id=EZJXTYB5SW2W8" target="_blank"> -->
-                <a href="https://paypal.me/SuperacionJuvenilABP?locale.x=es_XC&country.x=MX" target="_blank">
-                <button class="button-paypal">
-                        <span>Dona con</span>
-                        <img src="./assets/paypal-logo.png" alt="Logo Paypal">
-                    </button>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="contacto" data-aos="fade-right" data-aos-delay="150">
-        <div class="formulario">
-            <h1>Información de contacto</h1>
-            <form action="/api/contacto" method="post">
-                <input type="text" placeholder="Email" name="correo">
-                <input type="text" placeholder="Nombre" name="nombre">
-                <textarea placeholder="Mensaje" name="mensaje"></textarea>
-                <!-- Honeypot anti-spam: campo señuelo que un humano nunca ve ni
-                     llena (oculto por CSS, no type="hidden", que los bots
-                     detectan). Si viene lleno en el POST, api/contacto.ts
-                     responde como si el envío hubiera salido bien pero no manda
-                     nada. position:absolute lo saca del flujo: no ocupa espacio
-                     ni corre el resto del formulario (ver arnés visual). -->
-                <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; opacity:0;">
-                <button class="mail-button" type="submit">Contáctanos ></button>
-                <!-- Tal vez poner un mensaje como "te contactaremos pronto" -->
-            </form>
-        </div>
-        <div class="direccion">
-            <h1>Dirección</h1>
-            <h3>Loma Redonda #1517 Col. Loma Larga, Monterrey, N.L. C.P. 64710</h3>
-            <h1>LLámanos</h1>
-            <h3>Tel: (81) 1352 5333 ext. 106 y 108</h3>
-            <div class="redes">
-                <a href="https://www.facebook.com/superacionjuvenilabp/" target="_blank"><img src="./assets/facebook.svg" alt="Facebook logo" style="padding-top: 2px;" loading="lazy"></a>
-                <a href="https://www.instagram.com/superacionjuvenil/" target="_blank"><img src="./assets/instagram.svg" alt="Instagram logo" loading="lazy"></a>
-            </div>
-        </div>
-    </div>
-
-
-  <!-- El contenedor de flash-msg y su script van en este slot (que Base.astro
-       renderiza después de <Footer />) porque en el original también aparecen
-       después del footer, en vez de antes: sed -n '166,241p' .baseline/unete.html -->
-  <!-- Igual que el original, esta página no carga menu.js: iniciarMenu() (ver
-       src/scripts/menu.js) solo se invoca desde index.astro y proyectos.astro.
-       El menú hamburguesa se sigue abriendo (es puro CSS del checkbox #menu-chk)
-       pero no bloquea el scroll acá. Es intencional, replica el comportamiento
-       del sitio original: no agregar el import de menu.js a esta página. -->
+<section style="position: relative; min-height: 520px; display: flex; align-items: flex-end; overflow: hidden; background: #0B2545"><img src="/img/generacion-grupo.jpg" alt="Gran grupo de jóvenes saludando con los brazos abiertos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%" loading="eager" fetchpriority="high"><div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,37,69,0.94) 0%, rgba(11,37,69,0.55) 50%, rgba(11,37,69,0.15) 100%)"></div><div class="sj-contenedor" style="width: 100%; position: relative; padding-top: 180px; padding-bottom: 80px"><div style="max-width: 780px; display: flex; flex-direction: column; gap: 20px"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #8FB3F2">Súmate</div><h1 style="margin: 0; font-size: clamp(2.6rem, 5.5vw, 4.6rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; color: #FFFFFF">Hay un lugar para ti</h1><p style="margin: 0; font-size: 1.2rem; line-height: 1.6; color: #E4EDFB; max-width: 640px">Como donador, brechista, egresado o empresa aliada, puedes transformar la vida de un joven.</p></div></div></section><section id="donar" style="background: #FFFFFF"><div class="sj-contenedor" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start"><div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #1556C9">Dona</div><h2 style="margin: 0; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #0B2545">Con tu ayuda llegamos a más jóvenes</h2><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3D4A5C">Cada aportación sostiene talleres, campamentos y acompañamiento para jóvenes de Monterrey. Elige la forma que prefieras.</p><div style="background: #0B2545; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 1.4rem; font-weight: 800; color: #FFFFFF">Dona en línea con PayPal</span><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #B9CCEB">Rápido y seguro. Se requiere una cuenta de PayPal.</p><div><a href="https://paypal.me/SuperacionJuvenilABP?locale.x=es_XC&amp;country.x=MX" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #E07800; color: #0B2545; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box">Donar con PayPal</a></div></div><div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.6; color: #3D4A5C"><span style="font-weight: 800; color: #0B2545">¿Dudas sobre tu donativo o tu recibo?</span><span>Tel. (81) 1352 5333 ext. 106 y 108</span><span>desarrollo@superacionjuvenil.org</span></div><a href="/files_download/Informe%20Anual%20SJ%202025.pdf" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px; border: 2px solid #DCE3EE; text-decoration: none; color: #0B2545"><img src="/img/portada-informe-2025.jpg" alt="" style="width: 56px; height: auto; border-radius: 6px; flex: 0 0 56px" loading="lazy" decoding="async"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">¿En qué usamos tu donativo?</span><span style="font-size: 15px; color: #3D4A5C">84.2% de nuestro gasto se destina a la operación de programas. Consulta el Informe anual 2025.</span></span></a></div><div style="flex: 1 1 480px; background: #F3F6FA; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 1.4rem; font-weight: 800; color: #0B2545; margin-bottom: 8px">Transferencia bancaria</span><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 16px 0; border-bottom: 1px solid #DCE3EE"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3D4A5C">Banco</span><span style="font-size: 1.1rem; font-weight: 800; letter-spacing: 0.02em; color: #0B2545; user-select: all">Banorte</span></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 16px 0; border-bottom: 1px solid #DCE3EE"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3D4A5C">Titular</span><span style="font-size: 1.1rem; font-weight: 800; letter-spacing: 0.02em; color: #0B2545; user-select: all">Superación Juvenil A.B.P.</span></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 16px 0; border-bottom: 1px solid #DCE3EE"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3D4A5C">Cuenta</span><span style="font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; color: #0B2545; user-select: all" id="cuentaNumbers">0568282243</span><button type="button" class="copyBtn sj-copiar" data-tipo="cuenta" aria-label="Copiar cuenta">Copiar<span class="sj-copiar__nube" id="copy-cloud-cuenta" role="status">¡Copiado!</span></button></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 16px 0; border-bottom: 1px solid #DCE3EE"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3D4A5C">CLABE</span><span style="font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; color: #0B2545; user-select: all" id="clabeNumbers">072580005682822434</span><button type="button" class="copyBtn sj-copiar" data-tipo="clabe" aria-label="Copiar clabe">Copiar<span class="sj-copiar__nube" id="copy-cloud-clabe" role="status">¡Copiado!</span></button></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 16px 0; border-bottom: 1px solid #DCE3EE"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3D4A5C">Sucursal</span><span style="font-size: 1.1rem; font-weight: 800; letter-spacing: 0.02em; color: #0B2545; user-select: all">0161 Morones Prieto</span></div><div style="margin-top: 20px; background: #FFFFFF; border-radius: 16px; padding: 18px 20px; font-size: 15px; line-height: 1.6; color: #0B2545"><b>Importante:</b> anota como concepto solamente <b>“DONATIVO + tu nombre”</b>. De lo contrario, no podemos generar tu recibo de donativo. ¡Muchas gracias!</div></div></div></section><section style="background: #0B2545"><div class="sj-contenedor" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 48px"><div style="max-width: 720px; display: flex; flex-direction: column; gap: 14px"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #8FB3F2">Formas de sumarte</div><h2 style="margin: 0; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF">Transforma una vida a tu manera</h2></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px"><div style="display: flex; flex-direction: column; gap: 18px"><div style="aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden"><img src="/img/brechistas-dinamica.jpg" alt="Brechistas en una dinámica de equipo" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block" loading="lazy" decoding="async"></div><span style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF">Sé brechista</span><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #B9CCEB">Dedica de 6 a 12 meses de tu vida a entrenarte y servir a otros jóvenes. Te formas en carácter, liderazgo y servicio.</p><div><a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #E07800; color: #0B2545; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box">Quiero ser brechista</a></div></div><div style="display: flex; flex-direction: column; gap: 18px"><div style="aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden"><img src="/img/egresados-convivencia.jpg" alt="Egresados reunidos en una convivencia" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block" loading="lazy" decoding="async"></div><span style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF">Únete a los egresados</span><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #B9CCEB">Quienes pasaron por Superación Juvenil saben lo que cambia una vida. Vuelve a ser parte de esta historia.</p><div><a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box">Registrarme</a></div></div><div style="display: flex; flex-direction: column; gap: 18px"><div style="aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden"><img src="/img/cancha-futbol.jpg" alt="Jóvenes en una cancha de fútbol" style="width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block" loading="lazy" decoding="async"></div><span style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF">Inscribe a un joven</span><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #B9CCEB">¿Conoces a un adolescente o universitario que podría crecer con nosotros? Conoce nuestros programas.</p><div><a href="/proyectos.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box">Ver programas</a></div></div></div></div></section><section style="background: #F3F6FA"><div class="sj-contenedor" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center"><div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #1556C9">Aliados</div><h2 style="margin: 0; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #0B2545">Sé una empresa aliada</h2><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3D4A5C">Invertir en la formación de jóvenes fortalece a Monterrey. Diseñemos juntos una alianza a la medida de tu empresa.</p><div><a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #0B2545; color: #FFFFFF; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box">Quiero ser aliado</a></div></div><div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 700; color: #0B2545">Damos gracias a nuestros colaboradores</span><div class="sj-tres" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px"><div style="background: #FFFFFF; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 18px"><img src="/img/aliado-fomento.png" alt="Fomento Moral y Educativo" style="width: 100%; max-width: 150px; height: auto; display: block" loading="lazy" decoding="async"></div><div style="background: #FFFFFF; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 18px"><img src="/img/aliado-fanasa.png" alt="FANASA Fármacos Nacionales" style="width: 100%; max-width: 150px; height: auto; display: block" loading="lazy" decoding="async"></div><div style="background: #FFFFFF; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 18px"><img src="/img/aliado-chapa-gonzalez.png" alt="Fundación Ricardo, Andrés y José A. Chapa González A.C." style="width: 100%; max-width: 150px; height: auto; display: block" loading="lazy" decoding="async"></div><div style="background: #FFFFFF; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 18px"><img src="/img/aliado-igualdad-nl.png" alt="Igualdad e Inclusión, Gobierno de Nuevo León" style="width: 100%; max-width: 150px; height: auto; display: block" loading="lazy" decoding="async"></div><div style="background: #FFFFFF; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 18px"><img src="/img/aliado-monte-de-piedad.png" alt="Nacional Monte de Piedad" style="width: 100%; max-width: 150px; height: auto; display: block" loading="lazy" decoding="async"></div><div style="background: #FFFFFF; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 18px"><img src="/img/aliado-berel.png" alt="Berel" style="width: 100%; max-width: 150px; height: auto; display: block" loading="lazy" decoding="async"></div></div></div></div></section><section id="contacto" style="background: #FFFFFF"><div class="sj-contenedor" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #1556C9">Contacto</div>
+<h2 style="margin: 0; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #0B2545">Escríbenos</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3D4A5C">¿Quieres ser brechista, volver como egresado, inscribir a un joven o que tu empresa sea aliada? Déjanos tus datos y te contactamos.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; font-size: 16px; line-height: 1.6; color: #3D4A5C">
+<span style="font-weight: 800; color: #0B2545">Loma Redonda #1517, Col. Loma Larga, Monterrey, N.L., C.P. 64710</span>
+<span>Tel. (81) 1352 5333 ext. 106 y 108</span>
+<a href="mailto:desarrollo@superacionjuvenil.org" style="text-decoration: none">desarrollo@superacionjuvenil.org</a>
+</div>
+</div>
+<form class="sj-form" action="/api/contacto" method="post" style="flex: 1 1 460px; background: #F3F6FA; border-radius: 28px; padding: 36px">
+<label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+<label>Correo electrónico<input type="text" name="correo" inputmode="email" autocomplete="email" required></label>
+<label>Mensaje<textarea name="mensaje" required></textarea></label>
+<!-- Honeypot anti-spam: campo señuelo oculto por CSS (no type="hidden"). Si
+     llega lleno, api/contacto.ts responde como enviado sin mandar nada. -->
+<input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; opacity:0;">
+<button class="sj-btn sj-btn--azul" type="submit" style="align-self: flex-start; margin-top: 6px">Enviar mensaje</button>
+</form>
+</div></section>
   <Fragment slot="scripts">
-        <!-- Flash message container -->
-        <div id="flash-msg" style="
-        position: fixed;
-        inset: auto 1rem 1rem 1rem;
-        max-width: 720px;
-        margin: 0 auto;
-        background: #e8f5ee;
-        color: #1b5e20;
-        border: 1px solid #c7e8d3;
-        border-radius: 10px;
-        padding: 14px 16px;
-        box-shadow: 0 6px 20px rgba(0,0,0,.15);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
-        font-size: 16px;
-        line-height: 1.4;
-        display: none; z-index: 9999;">
+    <!-- Aviso tras enviar el formulario: api/contacto.ts redirige a /unete.html con la
+         cookie `notificacion`; la regex /correctamente|enviado/i decide el color. -->
+    <div id="flash-msg" role="status" style="position: fixed; inset: auto 1rem 1rem 1rem; max-width: 720px; margin: 0 auto; background: #E8F5EE; color: #1B5E20; border: 1px solid #C7E8D3; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(11,37,69,.18); font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 16px; line-height: 1.4; display: none; z-index: 9999;">
         <strong id="flash-title">¡Listo!</strong>
         <span id="flash-text" style="margin-left:.5rem;"></span>
-        <button id="flash-close" aria-label="Cerrar" style="
-            float:right; margin-left:1rem; background:transparent; border:0; font-size:18px; cursor:pointer;">×</button>
-        </div>
-    
-        <script is:inline>
-        (function () {
-        // Lee cookie por nombre
-        function getCookie(name){
-            return document.cookie
-            .split('; ')
-            .find(row => row.startsWith(name + '='))
-            ?.split('=')[1];
+        <button id="flash-close" type="button" aria-label="Cerrar" style="float:right; margin-left:1rem; background:transparent; border:0; font-size:18px; cursor:pointer;">×</button>
+    </div>
+    <script is:inline>
+    (function () {
+        function getCookie(name) {
+            return document.cookie.split('; ').find(function (row) { return row.startsWith(name + '='); })?.split('=')[1];
         }
-    
-        function eraseCookie(name){
-            document.cookie = name + '=; Max-Age=0; path=/';
-        }
-    
+        function eraseCookie(name) { document.cookie = name + '=; Max-Age=0; path=/'; }
         var msg = getCookie('notificacion');
         if (!msg) return;
-    
-        // Decide color según éxito/error
-        var isOk = /correctamente|enviado/i.test(decodeURIComponent(msg));
+        var texto = decodeURIComponent(msg);
+        var isOk = /correctamente|enviado/i.test(texto);
         var flash = document.getElementById('flash-msg');
-        var text = document.getElementById('flash-text');
-        var title = document.getElementById('flash-title');
-    
-        // Estilos para éxito o error
-        if (!isOk){
-            flash.style.background = '#fdecea';
-            flash.style.color = '#b71c1c';
-            flash.style.borderColor = '#f5c6c6';
-            title.textContent = 'Ups…';
+        if (!isOk) {
+            flash.style.background = '#FDECEA';
+            flash.style.color = '#B71C1C';
+            flash.style.borderColor = '#F5C6C6';
+            document.getElementById('flash-title').textContent = 'Ups…';
         }
-    
-        text.textContent = ' ' + decodeURIComponent(msg);
+        document.getElementById('flash-text').textContent = ' ' + texto;
         flash.style.display = 'block';
-    
-        // Cerrar manual
-        document.getElementById('flash-close').onclick = function(){
-            flash.style.display = 'none';
-        };
-    
-        // Auto-ocultar a los 5s
-        setTimeout(function(){ flash.style.display = 'none'; }, 5000);
-    
-        // Borra la cookie para que no se repita
+        document.getElementById('flash-close').onclick = function () { flash.style.display = 'none'; };
+        setTimeout(function () { flash.style.display = 'none'; }, 5000);
         eraseCookie('notificacion');
-        })();
-        </script>
-    
-    
-        <script>
-            import { iniciarAnimaciones } from '../scripts/animaciones.js';
-            iniciarAnimaciones();
-        </script>
-        <script>
-            import { iniciarCopiar } from '../scripts/copiar.js';
-            iniciarCopiar();
-        </script>
+        var contacto = document.getElementById('contacto');
+        if (contacto) contacto.scrollIntoView();
+    })();
+    </script>
+    <script>
+        import { iniciarCopiar } from '../scripts/copiar.js';
+        iniciarCopiar();
+    </script>
   </Fragment>
 </Base>
