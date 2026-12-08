@@ -1,31 +1,26 @@
 ---
-import { Image } from 'astro:assets';
-import logoHeader from '../assets/LOGO SJ PANTONES-03.png';
+import Simbolo from './Simbolo.astro';
 
-interface Props { fijo?: boolean }
-const { fijo = false } = Astro.props;
+interface Props { activo?: string }
+const { activo } = Astro.props;
+
+const enlaces = [
+  { id: 'nosotros', href: '/nosotros.html', texto: 'Nosotros' },
+  { id: 'programas', href: '/proyectos.html', texto: 'Programas' },
+  { id: 'impacto', href: '/impacto.html', texto: 'Impacto' },
+];
 ---
-<header id="header" class="nav-up" style={fijo ? 'position: fixed' : undefined}>
-    <label class="menu-icon" for="menu-chk">
-        <div class="bar-menu-icon"></div>
-        <div class="bar-menu-icon"></div>
-        <div class="bar-menu-icon"></div>
-    </label>
-
-    <a home-link="true" id="img-hover" href="/index.html">
-        <Image class="header-img" src={logoHeader} alt="ABP_LOGO" quality={82} loading="eager" />
-    </a>
-    <nav>
-        <div class="header-option"><a href="index.html">Inicio</a></div>
-        <div class="header-option"><a href="nosotros.html">Nosotros</a></div>
-        <div class="header-option"><a href="proyectos.html">Proyectos</a></div>
-        <div class="header-aportar"><a href="unete.html">Aportar a la causa</a></div>
-    </nav>
-
-    <div class="nav-desk">
-        <div class="header-option-desk"><a href="index.html">Inicio</a></div>
-        <div class="header-option-desk"><a href="nosotros.html">Nosotros</a></div>
-        <div class="header-option-desk"><a href="proyectos.html">Proyectos</a></div>
-        <div class="header-aportar-desk"><a href="unete.html">Aportar a la causa</a></div>
+<header class="sj-header">
+    <div class="sj-contenedor sj-header__fila">
+        <a href="/index.html" class="sj-marca" aria-label="Superación Juvenil, inicio">
+            <Simbolo width={50} height={31} />
+            <span class="sj-marca__texto"><span>Superación</span><b>Juvenil</b></span>
+        </a>
+        <nav class="sj-nav" aria-label="Principal">
+            {enlaces.map((e) => (
+              <a href={e.href} class:list={['sj-nav__link', { 'is-activo': activo === e.id }]} aria-current={activo === e.id ? 'page' : undefined}>{e.texto}</a>
+            ))}
+            <a href="/unete.html" class="sj-btn sj-btn--naranja sj-nav__donar" aria-current={activo === 'sumate' ? 'page' : undefined}>Donar</a>
+        </nav>
     </div>
 </header>

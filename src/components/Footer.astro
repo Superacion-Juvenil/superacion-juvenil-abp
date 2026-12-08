@@ -1,37 +1,25 @@
 ---
-import { Image } from 'astro:assets';
-import logoFooter from '../assets/LOGOSJPANTONES-04.png';
-
-// nosotros.html y aviso.html son las únicas páginas del original que traen este
-// link en el footer (verificado archivo por archivo en .baseline/*.html);
-// index, proyectos y unete no lo tienen. Se replica con esta prop, en vez de
-// mostrarlo siempre.
-interface Props {
-  mostrarAviso?: boolean;
-}
-const { mostrarAviso = false } = Astro.props;
+import Simbolo from './Simbolo.astro';
 ---
-    <div class="footer">
-        <div class="footer-logo">
-            <Image class="header-img" src={logoFooter} alt="ABP_LOGO" quality={82} />
+<footer class="sj-footer">
+    <div class="sj-contenedor sj-footer__fila">
+        <div class="sj-footer__marca">
+            <Simbolo width={46} height={28} />
+            <span>Superación Juvenil ABP</span>
         </div>
-
-        <!-- <div class="footer-menu">
-            <a href="/">Inicio</a>
-            <a href="/">Nosotros</a>
-            <a href="/">Programas</a>
-            <a href="/">Proyectos</a>
-            <a href="/">Únete</a>
-        </div> -->
-
-        <div class="footer-contacto">
-            <div class="contacto-title">Contacto</div>
-            <div class="contacto-tel">Tel: (81)1352 5333 ext. 106 y 108</div>
-            <div class="contacto-correo">desarrollo@superacionjuvenil.org</div>
-            {mostrarAviso && <a href="./aviso.html" style="padding-top: 15px">Aviso de Privacidad.</a>}
-            <div class="contacto-redes">
-                <a href="https://www.facebook.com/superacionjuvenilabp/" target="_blank" style="padding-top:43px"><img src="./assets/facebook.svg" alt="Facebook logo" style="width: 54px; padding-bottom: 2px;" loading="lazy"></a>
-                <a href="https://www.instagram.com/superacionjuvenil/" target="_blank" style="padding-top:43px"><img src="./assets/instagram.svg" alt="Instagram logo" loading="lazy"></a>
-            </div>
+        <div>Loma Redonda #1517, Col. Loma Larga<br>Monterrey, N.L., C.P. 64710</div>
+        <div>Tel. (81) 1352 5333 ext. 106 y 108<br><a href="mailto:desarrollo@superacionjuvenil.org">desarrollo@superacionjuvenil.org</a></div>
+        <div>
+            <a href="/impacto.html#informes" class="sj-footer__fuerte">Transparencia · Informes anuales</a><br>
+            <a href="/files_download/Informe%20Anual%20SJ%202025.pdf" target="_blank" rel="noopener">Descargar informe 2025 (PDF)</a>
         </div>
     </div>
+    <div class="sj-contenedor sj-footer__base">
+        <span>© {new Date().getFullYear()} Superación Juvenil, A.B.P.</span>
+        <a href="/aviso.html">Aviso de privacidad</a>
+        <span class="sj-footer__redes">
+            <a href="https://www.facebook.com/superacionjuvenilabp/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/superacionjuvenil/" target="_blank" rel="noopener">Instagram</a>
+        </span>
+    </div>
+</footer>

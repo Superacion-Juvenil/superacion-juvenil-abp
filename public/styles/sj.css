@@ -1,0 +1,119 @@
+/* Superación Juvenil — identidad 2026 (Propuesta B).
+   Paleta: Navy #0B2545 · Azul Superación #1556C9 · Azul Claro #4F8BF0
+   Naranja #E07800 · Bruma #E4EDFB · Niebla #F3F6FA · Grafito #3D4A5C
+   Tipografía única: Plus Jakarta Sans.
+   La mayoría del estilo de cada sección vive inline en las páginas (viene
+   tal cual del diseño); aquí están las piezas compartidas y los ajustes
+   responsivos. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FFFFFF; }
+img { max-width: 100%; }
+
+.sj {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  color: #0B2545;
+  background: #FFFFFF;
+  overflow-x: clip;
+}
+.sj a { color: #1556C9; }
+.sj a:hover { color: #0B2545; }
+.sj a:focus-visible, .sj button:focus-visible, .sj input:focus-visible, .sj textarea:focus-visible {
+  outline: 3px solid #E07800; outline-offset: 3px;
+}
+[id] { scroll-margin-top: 96px; }
+
+.sj-contenedor { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* Botones */
+.sj .sj-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px; border-radius: 999px; border: 0;
+  font-family: inherit; font-weight: 800; font-size: 15px; letter-spacing: 0.06em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer;
+}
+.sj .sj-btn--naranja { background: #E07800; color: #0B2545; }
+.sj .sj-btn--naranja:hover { background: #F08A12; color: #0B2545; }
+.sj .sj-btn--azul { background: #1556C9; color: #FFFFFF; }
+.sj .sj-btn--azul:hover { background: #0B2545; color: #FFFFFF; }
+
+/* Header */
+.sj-header { background: #FFFFFF; border-bottom: 1px solid #DCE3EE; position: sticky; top: 0; z-index: 20; }
+.sj-header__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+.sj .sj-marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B2545; }
+.sj-marca__texto { display: flex; flex-direction: column; line-height: 1; letter-spacing: -0.02em; font-size: 18px; font-weight: 500; }
+.sj-marca__texto b { font-weight: 800; }
+.sj-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 16px; font-weight: 700; }
+.sj .sj-nav__link { color: #0B2545; text-decoration: none; padding-bottom: 4px; border-bottom: 3px solid transparent; }
+.sj .sj-nav__link:hover { border-bottom-color: #DCE3EE; }
+.sj .sj-nav__link.is-activo { border-bottom-color: #E07800; }
+
+/* Footer */
+.sj-footer { background: #FFFFFF; border-top: 1px solid #DCE3EE; font-size: 15px; line-height: 1.7; color: #3D4A5C; }
+.sj-footer__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 48px; padding-bottom: 32px; }
+.sj-footer__marca { display: flex; align-items: center; gap: 12px; color: #0B2545; font-weight: 800; }
+.sj .sj-footer a { text-decoration: none; }
+.sj .sj-footer .sj-footer__fuerte { color: #0B2545; font-weight: 800; }
+.sj-footer__base { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 20px; padding-bottom: 32px; border-top: 1px solid #EEF2F7; font-size: 14px; }
+.sj-footer__redes { display: inline-flex; gap: 20px; margin-left: auto; }
+
+/* Datos bancarios: botón copiar (lo usa src/scripts/copiar.js) */
+.sj .sj-copiar {
+  position: relative; margin-left: 10px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid #DCE3EE; background: #FFFFFF; color: #1556C9;
+  font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; vertical-align: middle;
+}
+.sj .sj-copiar:hover { border-color: #1556C9; }
+.sj-copiar__nube {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  padding: 4px 10px; border-radius: 8px; background: #0B2545; color: #FFFFFF;
+  font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.copy-cloud-visible { opacity: 1; }
+.cuentaNumbersBold { color: #1556C9; }
+
+/* Formulario de contacto */
+.sj-form { display: flex; flex-direction: column; gap: 14px; }
+.sj-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #0B2545; }
+.sj-form input, .sj-form textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid #DCE3EE; border-radius: 14px;
+  background: #FFFFFF; color: #0B2545; font-family: inherit; font-size: 16px;
+}
+.sj-form textarea { min-height: 140px; resize: vertical; }
+.sj-form input:focus, .sj-form textarea:focus { border-color: #1556C9; outline: none; box-shadow: 0 0 0 3px rgba(21,86,201,0.15); }
+
+/* Ajustes responsivos de layouts fijos del diseño */
+@media (max-width: 900px) {
+  .sj-bento { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sj-tres { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 720px) {
+  .sj-header__fila { padding-top: 10px; padding-bottom: 10px; }
+  .sj-nav { width: 100%; justify-content: space-between; gap: 6px 16px; font-size: 15px; }
+  .sj .sj-nav__donar { min-height: 42px; padding: 0 18px; font-size: 13px; }
+  .sj-fotos { grid-template-columns: 1fr 1fr !important; height: auto !important; }
+  .sj-fotos > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .sj-fotos > * { aspect-ratio: 1 / 1; }
+  .sj-footer__redes { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .sj-contenedor { padding-left: 16px; padding-right: 16px; }
+  .sj-bento { grid-template-columns: 1fr !important; }
+  .sj-bento > * { grid-column: auto !important; grid-row: auto !important; min-height: 0 !important; }
+}
+
+/* Encuadre de la foto de portada en celular y tablet (cada página define --pos-movil) */
+@media (max-width: 1024px) {
+  .sj-hero-img { object-position: var(--pos-movil, 50% 50%) !important; }
+}
+
+/* Video institucional en Inicio */
+.sj-video > span:nth-of-type(2) { transition: transform .2s ease; }
+.sj-video:hover > span:nth-of-type(2) { transform: translate(-50%, -50%) scale(1.08) !important; }
+.sj-video.is-reproduciendo { cursor: default; }
+
+/* Testimonio con foto (Impacto) */
+@media (max-width: 720px) {
+  .sj-testimonio-foto { min-height: 440px !important; }
+}

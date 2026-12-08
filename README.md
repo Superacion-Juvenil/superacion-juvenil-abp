@@ -1,8 +1,26 @@
 # Superación Juvenil — sitio web
 
 Sitio institucional de Superación Juvenil, A.B.P. (superacionjuvenil.org),
-migrado de HTML/CSS/jQuery estático a [Astro](https://astro.build) sin
-cambiar el diseño. 5 páginas: `index`, `nosotros`, `proyectos`, `unete`, `aviso`.
+hecho con [Astro](https://astro.build) y publicado en Vercel.
+
+**Diseño 2026 (Propuesta B):** identidad nueva en azul marino, azul y naranja,
+tipografía Plus Jakarta Sans. Páginas: `index` (Inicio), `nosotros`,
+`proyectos` (Programas), `impacto` (nueva: cifras, egresados e informes
+anuales), `unete` (Súmate: donativos, formas de sumarte, aliados y formulario
+de contacto) y `aviso`. Se conservan las URLs `/pagina.html`, el endpoint
+`/api/contacto` y los PDFs de `public/files_download/`.
+
+- Estilos compartidos y ajustes responsivos: `public/styles/sj.css`. El resto
+  del estilo de cada sección va inline en la página, tal como salió del diseño.
+- Header, footer y el símbolo: `src/components/Header.astro`,
+  `Footer.astro`, `Simbolo.astro`.
+- Fotos y logos de aliados: `public/img/`.
+
+> El arnés de verificación visual (abajo) compara contra el sitio **anterior**
+> píxel a píxel, así que con el rediseño ya no aplica: va a reportar
+> diferencias en todas las páginas por diseño. Los estilos y scripts viejos
+> (`public/styles/*.css` salvo `sj.css`, `src/scripts/` salvo `copiar.js`,
+> `src/components/Carrusel.astro`) ya no se usan y se pueden borrar después.
 
 ## Desarrollo y build
 
