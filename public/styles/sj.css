@@ -112,3 +112,8 @@ img { max-width: 100%; }
 .sj-video > span:nth-of-type(2) { transition: transform .2s ease; }
 .sj-video:hover > span:nth-of-type(2) { transform: translate(-50%, -50%) scale(1.08) !important; }
 .sj-video.is-reproduciendo { cursor: default; }
+
+/* Testimonio con foto (Impacto) */
+@media (max-width: 720px) {
+  .sj-testimonio-foto { min-height: 440px !important; }
+}
