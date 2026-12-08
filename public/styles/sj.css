@@ -103,7 +103,7 @@ img { max-width: 100%; }
   .sj-bento > * { grid-column: auto !important; grid-row: auto !important; min-height: 0 !important; }
 }
 
-/* Encuadre de la foto de portada en celular (cada página define --pos-movil) */
-@media (max-width: 720px) {
+/* Encuadre de la foto de portada en celular y tablet (cada página define --pos-movil) */
+@media (max-width: 1024px) {
   .sj-hero-img { object-position: var(--pos-movil, 50% 50%) !important; }
 }
