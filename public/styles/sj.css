@@ -108,10 +108,7 @@ img { max-width: 100%; }
   .sj-hero-img { object-position: var(--pos-movil, 50% 50%) !important; }
 }
 
-/* Video institucional en la portada de Inicio */
+/* Video institucional en Inicio */
 .sj-video > span:nth-of-type(2) { transition: transform .2s ease; }
 .sj-video:hover > span:nth-of-type(2) { transform: translate(-50%, -50%) scale(1.08) !important; }
 .sj-video.is-reproduciendo { cursor: default; }
-@media (max-width: 1024px) {
-  .sj-video { flex-basis: 100% !important; max-width: 640px !important; }
-}
