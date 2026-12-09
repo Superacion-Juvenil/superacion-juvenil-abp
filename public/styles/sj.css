@@ -117,3 +117,23 @@ img { max-width: 100%; }
 @media (max-width: 720px) {
   .sj-testimonio-foto { min-height: 440px !important; }
 }
+
+/* Vivamus: galería y carriles */
+@media (max-width: 900px) {
+  .sj-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 220px !important; }
+}
+@media (max-width: 720px) {
+  .sj-carriles { width: 200px !important; right: -110px !important; opacity: .55 !important; }
+}
+@media (max-width: 560px) {
+  .sj-galeria { grid-auto-rows: 180px !important; gap: 10px !important; }
+  .sj-nav { gap: 6px 12px; font-size: 14px; }
+}
+
+/* Celular: Donar arriba a la derecha y los enlaces en una sola fila */
+@media (max-width: 720px) {
+  .sj-header__fila { position: relative; }
+  .sj .sj-nav__donar { position: absolute; top: 12px; right: 16px; }
+  .sj-nav { justify-content: space-between; }
+  .sj-velo-movil { background: linear-gradient(0deg, rgba(11,37,69,0.95) 0%, rgba(11,37,69,0.78) 55%, rgba(11,37,69,0.5) 100%) !important; }
+}
